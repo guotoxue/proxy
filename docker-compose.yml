@@ -1,0 +1,10 @@
+services:
+  mihomo:
+    image: metacubex/mihomo:latest
+    container_name: mihomo
+    restart: always
+    network_mode: "host"  # 关键：直接使用宿主机网络
+    volumes:
+      - ./config:/root/.config/mihomo
+    cap_add:
+      - NET_ADMIN # 如果以后要开 TUN 模式需要这个权限
